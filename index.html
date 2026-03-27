@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador Magnatas Store</title>
+    <style>
+        body { background: #0a0a0a; color: white; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #151515; padding: 30px; border-radius: 15px; border: 1px solid #ff4500; width: 320px; text-align: center; }
+        input, select, button { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; outline: none; box-sizing: border-box; }
+        input, select { background: #222; color: white; }
+        button { background: #ff4500; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #e63e00; }
+        .key-display { background: #000; padding: 10px; border: 1px dashed #555; margin-top: 15px; word-break: break-all; font-family: monospace; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2 style="color: #ff4500;">Key Generator</h2>
+    <input type="text" id="userName" placeholder="Nome do Usuário">
+    <select id="duration">
+        <option value="1">1 Dia</option>
+        <option value="2">2 Dias</option>
+        <option value="3">3 Dias</option>
+        <option value="4">4 Dias</option>
+        <option value="5">5  Dias</option>
+        <option value="6">6  Dias</option>
+        <option value="7">7 Dias</option>
+        <option value="8">8 Dias</option>
+        <option value="9">9 Dias</option>
+        <option value="10">10 Dias</option>
+        <option value="30">30 Dias</option>
+        <option value="999">Vitalício</option>
+    </select>
+    <button onclick="generateKey()">GERAR KEY</button>
+    
+    <div id="result" style="display:none;">
+        <p>Key Gerada:</p>
+        <div class="key-display" id="keyOutput"></div>
+        <small>Copie e use no painel.</small>
+    </div>
+</div>
+
+<script>
+    function generateKey() {
+        const name = document.getElementById('userName').value;
+        if(!name) return alert("Digite o nome!");
+        
+        const randomStr = Math.random().toString(36).substring(2, 10).toUpperCase();
+        const key = `MAG-${name.toUpperCase()}-${randomStr}`;
+        
+        document.getElementById('keyOutput').innerText = key;
+        document.getElementById('result').style.display = 'block';
+        
+        // Simulação de salvamento
+        localStorage.setItem('activeKey', key);
+        localStorage.setItem('keyUser', name);
+    }
+</script>
+</body>
+</html>
